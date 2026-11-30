@@ -1,0 +1,19 @@
+name: CI
+
+on:
+ push:
+  branches: [main]
+ pull_request:
+  branches: [main]
+
+jobs:
+ test:
+  runs-on: ubuntu-latest
+  steps:
+   - name: Check out the code
+     uses: actions/checkout@v7
+   - name: Run the script
+     run: bash scripts/check.sh
+   - name: Print repo and short commit SHA
+     run: bash echo "$GITHUB_REPOSITORY ${GITHUB_SHA:0:7}""
+    
